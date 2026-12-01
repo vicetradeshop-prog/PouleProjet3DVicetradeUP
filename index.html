@@ -4,12 +4,11 @@
   <meta charset="utf-8" />
   <link rel="icon" href="data:," />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Œuf</title>
+  <title>VICETRADE Studio — Œuf</title>
   <meta name="description" content="Expérience 3D interactive." />
-  <script type="module" crossorigin src="./assets/index-B0Ke6WxY.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-three-Dezz9bQV.js">
-  <link rel="modulepreload" crossorigin href="./assets/vendor-physics-CAiE3dg6.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-B5Pd1Vuw.css">
+  <link rel="preload" href="./assets/models/dirt-woodland.glb" as="fetch" crossorigin fetchpriority="low" />
+  <script type="module" crossorigin src="./assets/index-BRJs1qUc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D_YOoF7s.css">
 </head>
 <body>
 
@@ -21,17 +20,22 @@
   <div class="overlay vignette"></div>
   <div class="flash" id="flash"></div>
 
-  <!-- ============ ÉCRAN DE CHARGEMENT (sans texte) ============ -->
-  <div id="loading">
+  <!-- ============ PRÉPARATION INVISIBLE DE LA SCÈNE 3D ============ -->
+  <div id="loading" role="status" aria-live="polite" aria-label="Préparation de l’expérience 3D">
     <div class="loading-inner">
       <div class="loading-mark">
-        <svg viewBox="0 0 64 84" aria-hidden="true">
-          <ellipse cx="32" cy="42" rx="22" ry="30" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M32 12 C32 12 40 30 40 42 C40 54 36 62 32 62" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
-          <path d="M18 34 C24 38 26 44 24 52" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
-        </svg>
+        <span class="brand-main">VICETRADE</span>
+        <span class="brand-studio">Studio</span>
       </div>
-      <div class="bar"><span></span></div>
+      <div class="loading-ornament" aria-hidden="true"><span></span><i></i><b></b></div>
+      <p class="loading-shaders">(loading shaders)</p>
+      <p class="browser-notice"><span class="notice-label">ATTENTION</span><span>Ouvrez ce site avec <strong>Google Chrome</strong> pour profiter au mieux de l’expérience.</span></p>
+      <p class="loading-status" id="loading-status">INITIALISATION DU MOTEUR 3D</p>
+      <div class="bar" role="progressbar" aria-label="Chargement des ressources 3D" aria-valuemin="0" aria-valuemax="100">
+        <span id="loading-bar"></span>
+      </div>
+      <span class="loading-percent" id="loading-percent">0%</span>
+      <p class="loading-error" id="loading-error">Impossible de charger l’expérience. Recharge la page.</p>
     </div>
   </div>
 
