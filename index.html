@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Œuf</title>
+  <meta name="description" content="Expérience 3D interactive." />
+  <script type="module" crossorigin src="./assets/index-CRAf-c1C.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BN2-D-4o.css">
+</head>
+<body>
+
+  <!-- ============ RENDU 3D ============ -->
+  <canvas id="scene"></canvas>
+
+  <!-- ============ VOILE / GRAIN / VIGNETTE ============ -->
+  <div class="overlay grain"></div>
+  <div class="overlay vignette"></div>
+  <div class="flash" id="flash"></div>
+
+  <!-- ============ ÉCRAN DE CHARGEMENT (sans texte) ============ -->
+  <div id="loading">
+    <div class="loading-inner">
+      <div class="loading-mark">
+        <svg viewBox="0 0 64 84" aria-hidden="true">
+          <ellipse cx="32" cy="42" rx="22" ry="30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M32 12 C32 12 40 30 40 42 C40 54 36 62 32 62" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+          <path d="M18 34 C24 38 26 44 24 52" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+        </svg>
+      </div>
+      <div class="bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============ HUD MINIMAL (repères muets) ============ -->
+  <header id="hud" aria-hidden="true">
+    <nav class="dots"></nav>
+    <div class="progress"><span></span></div>
+  </header>
+
+  <!-- ============ INDICATION DE SCROLL (trait animé) ============ -->
+  <div id="scroll-hint" aria-hidden="true">
+    <div class="shu-line"></div>
+  </div>
+
+  <!-- ============ MAIN (aucun texte) ============ -->
+  <main id="chapters" aria-hidden="true"></main>
+
+</body>
+</html>
